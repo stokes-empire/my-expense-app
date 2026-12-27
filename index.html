@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TitlePay Expenses</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{background:#f2f4f0;color:#12261a;padding:16px;padding-bottom:40px;max-width:480px;margin:0 auto}
+.toprow{display:flex;justify-content:space-between;align-items:center}
+.small{font-size:12px;letter-spacing:2px;color:#6b7a6e;font-weight:700}
+.badge{background:#e6f2e8;color:#1a4d2e;font-size:12px;padding:6px 10px;border-radius:99px;font-weight:600}
+h1{font-size:32px;margin:10px 0 14px}
+.toggle{display:flex;background:#e8ece7;padding:4px;border-radius:999px;margin-bottom:18px}
+.toggle button{flex:1;border:0;padding:12px;border-radius:999px;font-weight:800;cursor:pointer;background:transparent;color:#6b7a6e}
+.toggle button.active{background:#0a3d24;color:#fff}
+.hero{background:#0a3d24;color:#fff;border-radius:24px;padding:20px;margin-bottom:14px}
+.hero .mut{color:#b9cbbd}
+.hero h2{font-size:52px;margin:4px 0}
+.bar{height:10px;background:#2a5a3f;border-radius:99px;overflow:hidden;margin:14px 0 8px}
+.fill{height:100%;background:#facc15;width:85%;border-radius:99px}
+.stats{display:flex;gap:10px;margin-bottom:20px}
+.stat{flex:1;background:#fff;border:1px solid #e5e8e5;border-radius:16px;padding:14px}
+.stat.pink{background:#fff1f0;border-color:#ffd6d1}
+.stat b{font-size:22px}
+.stat .red{color:#d92d20}
+.feedhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.live{color:#1a8a4a;font-weight:700;font-size:13px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.filters span{white-space:nowrap;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid #e5e8e5;font-size:13px;font-weight:600;color:#4a5a4f}
+.filters span.on{background:#0a3d24;color:#fff;border-color:#0a3d24}
+.item{background:#fff;border:1px solid #e5e8e5;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.icon{width:48px;height:48px;border-radius:14px;background:#e6f2e8;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.item b{font-size:16px}
+.item .mut{color:#6b7a6e;font-size:13px}
+.price{margin-left:auto;font-weight:800;font-size:17px}
+.btn{background:#0a3d24;color:#fff;text-align:center;padding:15px;border-radius:14px;font-weight:800;margin-top:12px}
+.hidden{display:none}
+.credit{background:#0a3d24;color:#fff;border-radius:20px;padding:20px;margin-bottom:12px}
+.credit .mut{color:#b9cbbd}
+</style>
+</head>
+<body>
+<div class="toprow"><span class="small">TITLEPAY EXPENSES</span><span class="badge">Demo data only</span></div>
+<h1 id="title">Owner View</h1>
+<div class="toggle">
+<button id="btnO" class="active" onclick="show('owner')">OWNER VIEW</button>
+<button id="btnE" onclick="show('emp')">EMPLOYEE VIEW</button>
+</div>
+
+<!-- OWNER -->
+<div id="owner">
+<div class="hero">
+<div>Tony's Pizza</div>
+<div class="mut">This Month</div>
+<h2>$10,240 <span style="font-size:20px;color:#b9cbbd">spent</span></h2>
+<div style="display:flex;justify-content:space-between;font-size:13px"><b>Budget used</b><span>$10,240 of $12,000</span></div>
+<div class="bar"><div class="fill"></div></div>
+<div class="mut">$1,760 left this month</div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="small">TOTAL SPENT</div><b>$10,240</b><div class="mut">This month</div></div>
+<div class="stat"><div class="small">PENDING</div><b>3 ⌛</b><div class="mut">Receipts</div></div>
+<div class="stat pink"><div class="small" style="color:#d92d20">BLOCKED</div><b class="red">1 🚫</b><div class="mut" style="color:#d92d20">Attempts</div></div>
+</div>
+
+<div class="feedhead"><h2 style="font-size:24px">Live feed</h2><span class="live">● Live</span></div>
+<div class="filters"><span class="on">All</span><span>Food</span><span>Supplies</span><span>Gas</span><span>Blocked</span></div>
+
+<div class="item"><div class="icon">🍴</div><div><b>Dave</b> · Cheese Depot<div class="mut">Food · Receipt attached</div></div><span class="price">$200.00</span></div>
+<div class="item"><div class="icon">📦</div><div><b>Sarah</b> · U-Haul Boxes<div class="mut">Supplies · Awaiting receipt</div></div><span class="price">$82.40</span></div>
+<div class="item"><div class="icon">⛽</div><div><b>Mike</b> · 【entity-Shell¦canonical_name=Shell】 Gas<div class="mut">Gas · Receipt attached</div></div><span class="price">$68.10</span></div>
+<div class="item" style="border-color:#ffd6d1"><div class="icon" style="background:#ffe8e5">🚫</div><div><b>Dave</b> · PlayStation Store<div class="mut" style="color:#d92d20">Blocked - Food Only</div></div><span class="price" style="color:#d92d20">$499.00</span></div>
+
+<div class="btn">+ Issue New Card</div>
+</div>
+
+<!-- EMPLOYEE -->
+<div id="emp" class="hidden">
+<div class="credit">
+<div style="display:flex;justify-content:space-between"><b>Tony's Pizza</b><b>VISA</b></div>
+<div style="font-size:24px;letter-spacing:3px;margin:20px 0">•••• 4821</div>
+<div style="display:flex;justify-content:space-between"><span><div class="mut">Dave — Cook</div><div class="mut">Food Only • Mon-Fri 9-5</div></span><span style="text-align:right"><div class="mut">Remaining</div><b>$300.00</b></span></div>
+</div>
+<div class="item"><div class="icon">🍴</div><div><b>Cheese Depot</b><div class="mut">Today • Approved</div></div><span class="price">$200.00</span></div>
+<div class="btn">📸 Upload Receipt</div>
+<p class="mut" style="text-align:center;margin-top:10px">This card only works for Food, Mon-Fri 9am-5pm</p>
+</div>
+
+<script>
+function show(which){
+document.getElementById('owner').classList.toggle('hidden',which!=='owner');
+document.getElementById('emp').classList.toggle('hidden',which!=='emp');
+document.getElementById('title').innerText = which==='owner' ? 'Owner View' : 'Employee View';
+document.getElementById('btnO').classList.toggle('active',which==='owner');
+document.getElementById('btnE').classList.toggle('active',which==='emp');
+}
+</script>
+</body>
+</html>
